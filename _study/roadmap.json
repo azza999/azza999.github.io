@@ -19,6 +19,16 @@
           "score": 200
         }
       ]
+    },
+    {
+      "id": "week3-offline-attendance",
+      "title": "3주차 학원 오프라인 출석 강의 (12시간)",
+      "entries": [
+        {
+          "date": "2026-11-28",
+          "score": 200
+        }
+      ]
     }
   ]
 }
