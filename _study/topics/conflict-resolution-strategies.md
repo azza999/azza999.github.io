@@ -5,7 +5,7 @@ category: 프로젝트 관리
 score: 40
 max_score: 60
 studied_at: 2026-11-17
-reviews: [{"date":"2026-11-17","score":5}]
+reviews: [{"date":"2026-11-17","score":5},{"date":"2026-11-28","score":0.2}]
 ---
 ## 핵심 개념
 - 협력·문제해결(Collaborating / Problem Solving): 근본 원인을 공동 해결, Win-Win.
@@ -26,3 +26,5 @@ reviews: [{"date":"2026-11-17","score":5}]
 
 ## 2026-11-28 추가 확인
 - 영문 쌍의 의미(Withdraw/Avoid 등) 질문 및 확인. 독립 인출 평가 없음. 중복 가산 없음.
+
+- 2026-11-28: 단순 질의 1건, 활동 가산 +0.2점(건당 0.2점). 최초 숙련도 점수 유지.
