@@ -5,7 +5,7 @@ category: IT 경영전략
 score: 28
 max_score: 60
 studied_at: 2026-11-22
-reviews: []
+reviews: [{"date":"2026-12-07","score":7}]
 ---
 ## 핵심 개념
 - BPR(Business Process Reengineering): 핵심 업무를 근본적으로 재고하고 급진적으로 재설계하여 비용·품질·서비스·속도의 획기적 향상을 추구.
@@ -28,3 +28,6 @@ reviews: []
 ## 출처
 - 프로젝트 대화: AI 전환 1교시형 답안 작성, 2026-11-22. 증거 키: ai-bpr-two-roles-20261122.
 - 학습 노트: https://azza999.github.io/subnotes/notes/ai-bpr/
+
+## 1주차 암기장·서브노트 복습
+- 2026-12-07: 두 방식의 공통 도입효과 직접 비교, 속도·비용·품질·고객경험의 측정 기준 구체화. 1주차 암기장·서브노트 복습 활동 +7점.

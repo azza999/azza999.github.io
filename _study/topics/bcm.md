@@ -5,7 +5,7 @@ category: IT 경영전략
 score: 0
 max_score: 60
 studied_at: 2026-11-22
-reviews: []
+reviews: [{"date":"2026-12-06","score":5}]
 ---
 ## 핵심 개념
 - BCM(Business Continuity Management): 재난·장애에도 핵심 업무를 허용 가능한 수준으로 지속·복구하도록 관리하는 지속적 활동.
@@ -20,3 +20,6 @@ reviews: []
 ## 출처
 - 프로젝트 대화: ITPE 강의·공지 메타데이터 수집, 2026-11-22. 증거 키: bcm-introduction-unanswered-20261122.
 - 학습 노트: https://azza999.github.io/subnotes/notes/bcm/
+
+## 1주차 암기장·서브노트 복습
+- 2026-12-06: BCMS·BCP·DRP의 범위 관계를 왼쪽 중첩형 도식과 오른쪽 설명으로 정리. 1주차 암기장·서브노트 복습 활동 +5점.

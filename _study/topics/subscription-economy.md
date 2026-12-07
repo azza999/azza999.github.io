@@ -5,7 +5,7 @@ category: IT 경영전략
 score: 28
 max_score: 60
 studied_at: 2026-11-22
-reviews: []
+reviews: [{"date":"2026-12-07","score":5}]
 ---
 ## 핵심 개념
 - 정기 계약·결제를 통해 상품·서비스를 지속 제공하고 반복 매출과 고객 관계를 만드는 사업 방식.
@@ -28,3 +28,6 @@ reviews: []
 ## 출처
 - 프로젝트 대화: ITPE 강의·공지 메타데이터 수집, 2026-11-22. 증거 키: subscription-structure-review-20261122.
 - 학습 노트: https://azza999.github.io/subnotes/notes/subscription-economy/
+
+## 1주차 암기장·서브노트 복습
+- 2026-12-07: 고객·플랫폼·기능 구성도와 월납·연납 MRR 환산 사례 정리. 1주차 암기장·서브노트 복습 활동 +5점.

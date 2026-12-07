@@ -5,7 +5,7 @@ category: IT 경영전략
 score: 38
 max_score: 60
 studied_at: 2026-11-22
-reviews: []
+reviews: [{"date":"2026-12-06","score":7}]
 ---
 ## 핵심 개념
 - AX(AI Transformation): AI를 업무·제품·서비스에 통합하여 프로세스·의사결정·비즈니스 모델을 혁신하는 전략적 전환.
@@ -26,3 +26,6 @@ reviews: []
 ## 출처
 - 프로젝트 대화: AI 전환 1교시형 답안 작성, 2026-11-22. 증거 키: ax-handwritten-20261122.
 - 원답안·상세 검토: https://azza999.github.io/subnotes/notes/ax-transformation/
+
+## 1주차 암기장·서브노트 복습
+- 2026-12-06: AX +5점 · 추진절차·장애요인·대응과 AI-BPR의 연결, 관점별 사례 검토 / AX 2.0 +2점 · AX와 에이전트 중심 전환의 비교 및 짧은 정의 확인. 1주차 암기장·서브노트 복습 활동 +7점.

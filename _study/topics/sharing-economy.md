@@ -5,7 +5,7 @@ category: IT 경영전략
 score: 32
 max_score: 60
 studied_at: 2026-11-22
-reviews: []
+reviews: [{"date":"2026-12-07","score":5}]
 ---
 ## 핵심 개념
 - 공유경제는 자원·서비스의 공유·대여 등 이용 구조에 초점을 둔다. 구독경제는 정기 계약·지속 제공·반복 매출의 거래 방식에 초점을 둔다.
@@ -27,3 +27,6 @@ reviews: []
 ## 출처
 - 프로젝트 대화: ITPE 강의·공지 메타데이터 수집, 2026-11-22. 증거 키: sharing-c2c-correction-20261122.
 - 학습 노트: https://azza999.github.io/subnotes/notes/sharing-economy/
+
+## 1주차 암기장·서브노트 복습
+- 2026-12-07: 카페·ITPE 구성도 선택, 기존 정의·암기법과 적용 사례 검토. 1주차 암기장·서브노트 복습 활동 +5점.
