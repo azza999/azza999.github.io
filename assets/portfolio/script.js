@@ -39,6 +39,14 @@ profile.projects.forEach(project => {
   }
   if (project.summary?.trim()) { const p = document.createElement('p'); p.className = 'project-summary'; p.textContent = project.summary; content.append(p); }
   if (project.description?.trim()) { const p = document.createElement('p'); p.className = 'project-description'; p.textContent = project.description; content.append(p); }
+  if (project.management?.trim()) {
+    const paragraph = document.createElement('p');
+    paragraph.className = 'project-description';
+    const label = document.createElement('strong');
+    label.textContent = t('Project Management', '프로젝트 관리 경험');
+    paragraph.append(label, document.createElement('br'), project.management);
+    content.append(paragraph);
+  }
   if (project.result?.trim()) { const p = document.createElement('p'); p.className = 'project-result'; p.textContent = project.result; content.append(p); }
   if (project.note?.trim()) { const p = document.createElement('p'); p.className = 'project-note'; p.textContent = project.note; content.append(p); }
   const copy = document.createElement('div'); copy.className = 'project-copy';
