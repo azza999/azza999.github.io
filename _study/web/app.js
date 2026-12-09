@@ -6,14 +6,115 @@ const stage=t=>t.score===t.max_score?'목표 범위 완성':t.score>0&&t.score<2
 const dateOf=d=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
 const number=n=>n.toLocaleString('ko-KR');const delta=n=>(n>0?'+':'')+number(n);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function chart(history){
- if(!history.length){$('chart').innerHTML='<p class="empty">첫 주제를 커밋하면 성장 기록이 시작됩니다.</p>';return;}
- const now=dateOf(new Date()),last=history.at(-1);if(now>last.date)history=[...history,{date:now,total:last.total}];
- const W=1000,H=280,L=64,R=30,T=20,B=48,max=Math.max(100,...history.map(p=>p.total)),start=Date.parse(history[0].date),end=Date.parse(history.at(-1).date);
- const x=p=>L+(Date.parse(p.date)-start)/Math.max(86400000,end-start)*(W-L-R),y=p=>H-B-p.total/max*(H-T-B);
- let line=`M ${x(history[0])} ${y(history[0])}`;for(let i=1;i<history.length;i++)line+=` H ${x(history[i])} V ${y(history[i])}`;
- let grid='';for(let i=0;i<=4;i++){const yy=H-B-i/4*(H-T-B);grid+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#303d53"/><text x="${L-10}" y="${yy+5}" text-anchor="end">${Math.round(max*i/4)}</text>`;}
- $('chart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="날짜별 누적 점수. 현재 ${last.total}점"><title>날짜별 누적 점수</title>${grid}<path d="${line}" fill="none" stroke="#56e3b5" stroke-width="3"/>${history.map(p=>`<circle cx="${x(p)}" cy="${y(p)}" r="4" fill="#56e3b5"><title>${p.date}: ${p.total}점</title></circle>`).join('')}<text x="${L}" y="${H-10}">${history[0].date}</text><text x="${W-R}" y="${H-10}" text-anchor="end">${history.at(-1).date}</text></svg><details><summary>날짜별 수치 보기</summary><table>${history.map(p=>`<tr><td>${p.date}</td><td>${number(p.total)}점</td></tr>`).join('')}</table></details>`;
+const chartNumber = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 1 });
+const chartChange = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 1, signDisplay: 'exceptZero' });
+
+function chart(history) {
+ const chart = $('chart');
+ if (!history.length) {
+  chart.innerHTML = '<p class="empty">첫 주제를 커밋하면 성장 기록이 시작됩니다.</p>';
+  return;
+ }
+
+ const dayMs = 86400000;
+ const last = history.at(-1);
+ const start = Date.parse(history[0].date);
+ const end = Math.max(Date.parse(last.date), Date.parse(dateOf(new Date())));
+ const totals = new Map(history.map(point => [Date.parse(point.date), point.total]));
+ const days = [];
+ let total = 0;
+ for (let time = start; time <= end; time += dayMs) {
+  const previous = total;
+  total = totals.get(time) ?? previous;
+  days.push({ date: new Date(time).toISOString().slice(0, 10), total, change: total - previous });
+ }
+
+ const W = 1000, H = 280, L = 64, R = 30, T = 20, B = 48;
+ const width = W - L - R;
+ const max = Math.max(100, ...history.map(point => point.total));
+ const intervals = Math.max(1, days.length - 1);
+ const x = index => L + index / intervals * width;
+ const y = score => H - B - score / max * (H - T - B);
+ const changeLabel = (day, index) => index ? chartChange.format(day.change) + '점' : '—';
+ const paths = [`M ${x(0)} ${y(days[0].total)}`];
+ const dots = [];
+ days.forEach((day, index) => {
+  if (index) paths.push(`H ${x(index)} V ${y(day.total)}`);
+  if (totals.has(start + index * dayMs) || index === days.length - 1) {
+   dots.push(`<circle cx="${x(index)}" cy="${y(day.total)}" r="4"/>`);
+  }
+ });
+ let grid = '';
+ for (let index = 0; index <= 4; index++) {
+  const yy = H - B - index / 4 * (H - T - B);
+  grid += `<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#303d53"/><text x="${L-10}" y="${yy+5}" text-anchor="end">${Math.round(max*index/4)}</text>`;
+ }
+
+ chart.innerHTML = `
+  <div class="chart-plot">
+   <svg viewBox="0 0 ${W} ${H}" role="group" aria-label="날짜별 누적 점수. 현재 ${chartNumber.format(last.total)}점">
+    ${grid}
+    <path d="${paths.join(' ')}" fill="none" stroke="var(--accent)" stroke-width="3"/>
+    <g fill="var(--accent)">${dots.join('')}</g>
+    <text x="${L}" y="${H-10}">${days[0].date}</text>
+    ${days.length > 1 ? `<text x="${W-R}" y="${H-10}" text-anchor="end">${days.at(-1).date}</text>` : ''}
+    <g class="chart-selection" visibility="hidden" aria-hidden="true">
+     <line y1="${T}" y2="${H-B}" stroke="var(--muted)" stroke-dasharray="4 4"/>
+     <circle r="6" fill="var(--accent)" stroke="var(--panel)" stroke-width="2"/>
+    </g>
+    <rect class="chart-hit-area" x="${L}" y="${T}" width="${width}" height="${H-T-B}" fill="transparent"
+          tabindex="0" aria-label="날짜별 점수 탐색. 왼쪽과 오른쪽 방향키로 날짜 이동"/>
+   </svg>
+   <div class="chart-tooltip" role="status" hidden></div>
+  </div>
+  <details><summary>날짜별 수치 보기</summary>
+   <table><thead><tr><th scope="col">날짜</th><th scope="col">누적</th><th scope="col">전날 대비</th></tr></thead>
+   <tbody>${days.map((day, index) => `<tr><td>${day.date}</td><td>${chartNumber.format(day.total)}점</td><td>${changeLabel(day, index)}</td></tr>`).join('')}</tbody></table>
+  </details>`;
+
+ const plot = chart.querySelector('.chart-plot');
+ const hitArea = plot.querySelector('.chart-hit-area');
+ const selection = plot.querySelector('.chart-selection');
+ const marker = selection.querySelector('circle');
+ const tooltip = plot.querySelector('.chart-tooltip');
+ let active = days.length - 1;
+
+ function show(index) {
+  active = Math.max(0, Math.min(days.length - 1, index));
+  const day = days[active];
+  selection.setAttribute('transform', `translate(${x(active)} 0)`);
+  selection.setAttribute('visibility', 'visible');
+  marker.setAttribute('cy', y(day.total));
+  tooltip.innerHTML = `<strong>${day.date}</strong><span>누적 ${chartNumber.format(day.total)}점</span><span>전날 대비 <b class="${day.change < 0 && active > 0 ? 'negative' : 'delta'}">${changeLabel(day, active)}</b></span>`;
+  tooltip.hidden = false;
+  const point = x(active) / W * plot.clientWidth;
+  tooltip.style.left = `${Math.max(0, Math.min(point - tooltip.offsetWidth / 2, plot.clientWidth - tooltip.offsetWidth))}px`;
+ }
+
+ function hide() {
+  selection.setAttribute('visibility', 'hidden');
+  tooltip.hidden = true;
+ }
+
+ function showFromPointer(event) {
+  const bounds = hitArea.getBoundingClientRect();
+  const index = Math.round((event.clientX - bounds.left) / bounds.width * intervals);
+  if (tooltip.hidden || index !== active) show(index);
+ }
+
+ hitArea.addEventListener('pointerenter', showFromPointer);
+ hitArea.addEventListener('pointermove', showFromPointer);
+ hitArea.addEventListener('pointerdown', showFromPointer);
+ hitArea.addEventListener('pointerleave', event => { if (event.pointerType !== 'touch') hide(); });
+ hitArea.addEventListener('pointercancel', hide);
+ hitArea.addEventListener('focus', () => show(active));
+ hitArea.addEventListener('blur', hide);
+ hitArea.addEventListener('keydown', event => {
+  if (event.key === 'Escape') hide();
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  show(active + (event.key === 'ArrowLeft' ? -1 : 1));
+ });
 }
 async function init(){
  try{const response=await fetch('data.json',{cache:'no-store'});if(!response.ok)throw Error('data');const d=await response.json();const today=dateOf(new Date());const monday=new Date(today+'T00:00:00Z');monday.setUTCDate(monday.getUTCDate()-((monday.getUTCDay()+6)%7));const week=monday.toISOString().slice(0,10);
