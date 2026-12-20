@@ -5,7 +5,7 @@ category: 디지털 서비스
 score: 0
 max_score: 60
 studied_at: 2026-12-17
-reviews: [{"date":"2026-12-17","score":7},{"date":"2026-12-18","score":2}]
+reviews: [{"date":"2026-12-17","score":7},{"date":"2026-12-18","score":2},{"date":"2026-12-19","score":0.6}]
 ---
 ## 2026-12-17 학습 기록
 
@@ -16,3 +16,8 @@ reviews: [{"date":"2026-12-17","score":7},{"date":"2026-12-18","score":2}]
 
 - 앱에서 Docker와 컨테이너·가상머신 비교를 인출했고 Docker Engine의 공개 범위를 질문했다.
 - 복습·학습 활동 +2점. 출처 · ITPE 학습 대화와 itpe-card 인출 이력.
+
+## 2026-12-19 학습 기록
+
+- LXC와 Docker의 차이, LXD와 LXC의 관계, 컨테이너에 하이퍼바이저가 필요한지를 각각 질문했다.
+- 복습·학습 활동 +0.6점. 출처 · ITPE 학습 대화.
