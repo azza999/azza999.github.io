@@ -5,7 +5,7 @@ window.portfolioEnglish = {
     'Autobounty': {
       summary: 'LLM-powered framework for automated open-source vulnerability analysis',
       description: 'I built a framework that automates repository exploration, vulnerability analysis, independent verification, and report writing. Initially focused on finding vulnerabilities, it evolved to validate exploitability in real-world environments, assess downstream impact, and verify vulnerability chains.',
-      result: '22 audits · 10 external reports · 3 published GHSAs · Rhymix (KVE-2026-2515)'
+      result: '22 audits · 10 external reports · 1 CVE · 1 KVE · 3 published GHSAs'
     },
     'CodexTF': {
       summary: 'Hypothesis-driven multi-agent framework for solving CTF challenges',
