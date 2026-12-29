@@ -60,11 +60,19 @@ def roadmap():
             raise ValueError('roadmap.json: 고유 영문 id, 제목, entries 배열이 필요합니다')
         ids.add(key)
         normalized=[]
+        adjustment_days=set()
         for entry in entries:
-            if not isinstance(entry,dict) or not isinstance(entry.get('date'),str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}',entry['date']) or type(entry.get('score')) is not int or entry['score'] < 0:
-                raise ValueError(f'roadmap.json: {key} 기록에는 date(YYYY-MM-DD), score(0 이상 정수)가 필요합니다')
-            datetime.strptime(entry['date'],'%Y-%m-%d')
-            normalized.append(dict(date=entry['date'],score=entry['score']))
+            if not isinstance(entry,dict) or not isinstance(entry.get('date'),str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}',entry['date']) or type(entry.get('score')) is not int:
+                raise ValueError(f'roadmap.json: {key} 기록에는 date(YYYY-MM-DD), score(정수)가 필요합니다')
+            day, score = entry['date'], entry['score']
+            datetime.strptime(day,'%Y-%m-%d')
+            if key == 'focus-adjustment':
+                if day < '2026-12-29' or day in adjustment_days or score >= 0:
+                    raise ValueError('집중도 조정은 2026-12-29부터 하루 한 건의 음의 정수로 기록합니다')
+                adjustment_days.add(day)
+            elif score < 0:
+                raise ValueError(f'roadmap.json: {key} 점수는 0 이상이어야 합니다')
+            normalized.append(dict(date=day,score=score))
         result.append(dict(id=key,title=title.strip(),entries=normalized,total_points=sum(e['score'] for e in normalized)))
     return result
 def render_md(body):
